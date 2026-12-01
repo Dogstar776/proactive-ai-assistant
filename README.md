@@ -14,6 +14,7 @@
 | [`paper/proactive-agi-theory.md`](paper/proactive-agi-theory.md) | 论文修订版《主动式 AI：判据、困境与产业现实》。保留仍成立的分析工具与四个猜想，删除已被现实推翻的"市场空白"叙事 |
 | [`docs/PRODUCT-ATLAS-2026.md`](docs/PRODUCT-ATLAS-2026.md) | 产品档案：国内外主流主动式 AI 产品做到什么、靠什么形态落地、边界在哪 |
 | [`docs/REVISION-NOTES-2026-12.md`](docs/REVISION-NOTES-2026-12.md) | 改版说明：删了什么、为什么删、哪些判断被修正 |
+| [`docs/AGENCY-AND-INFLUENCE.md`](docs/AGENCY-AND-INFLUENCE.md) | 想法分支：主动式 AI 对主体性的影响、资本动机与权限分级的伦理含义 |
 | [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md) | 一页纸简报，供快速了解或简历/面试参考 |
 
 ## 最初的构想与今天的实现
