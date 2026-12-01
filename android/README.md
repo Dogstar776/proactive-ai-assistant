@@ -21,8 +21,10 @@
 **API Key**（必填，仅存本机）、**模型**（默认 `gpt-4o-mini`）。
 也可先点「演示模式」体验（无 Key 时返回本地兜底回应）。
 
+- **直接下载（推荐）**：[v0.6.0-apk Release](https://github.com/Dogstar776/proactive-ai-assistant/releases/tag/v0.6.0-apk) →
+  [app-debug.apk 直链](https://github.com/Dogstar776/proactive-ai-assistant/releases/download/v0.6.0-apk/app-debug.apk)（约 17.8 MB，Android 8.0+/minSdk 26）。
 - **CI 构建**：GitHub Actions 每次推送自动构建。从仓库 → Actions → `android` workflow
-  → Artifacts 下载 `proactive-assistant-debug.apk`（见 `.github/workflows/android.yml`）。
+  → Artifacts 下载 artifact `proactive-assistant-debug`（内含 `app-debug.apk`）；Release 由 API 直发（见 `.github/workflows/android.yml`）。
 - **本地构建**：`gradle assembleDebug`（需 JDK 17 + Android SDK）。
 - 需要麦克风权限（用于语音聆听）；若设备无语音识别，自动回落为文字输入框。
 
@@ -34,8 +36,9 @@
   本地 `WaitGesture` 判定等待/继续，编排 LISTENING→WAITING→THINKING→SPEAKING 闭环
 - **大模型直连**：`data/LlmClient.kt` 调 OpenAI 兼容 `/chat/completions`，无后端依赖
 - **配置持久化**：DataStore Preferences（baseUrl / apiKey / model）
-- **实验日志**：`data/ConversationLog.kt` 把每轮对话、状态切换、等待意图写入本地 JSONL，
-  14 天实验结束后在「设置 → 导出日志并分享」通过 FileProvider 分享给研究者分析
+- **实验日志**：`data/ConversationLog.kt` 把每轮对话、状态切换、等待意图写入本地 JSONL；
+  「设置」页提供 ①复制日志内容（直接粘贴发给研究者）②预览日志 ③导出日志文件并分享（FileProvider），
+  无需等待 14 天即可随时回传；日志只存本机，不上传服务器
 - **测试**：JUnit 单测覆盖 `WaitGesture` 意图、URL 规范化、对话序列化、日志写入
   （`gradle testDebugUnitTest`）
 

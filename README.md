@@ -2,7 +2,7 @@
 
 > 一个**诚实定位**的个人开源项目：以理论论文《主动式AGI的理论框架与落地约束》为依据，构建 FL-PCL 五层持续认知闭环的**受限常驻实例（restricted-persistence instance）**，并把它当作**实证仪器**——测量"模拟的主动性"在个人尺度上的真实表现。
 
-**当前状态：P1–P5 已完成 + 安卓 APK 客户端（论文 + 调研 + 观测 + 自省/目标 + 对齐门控 + Liquid Glass 仪表盘 + Kotlin/Compose 手机端）。54 个后端测试全绿。**
+**当前状态：P1–P6 已完成 + 安卓 APK 已构建发布（论文 + 调研 + 观测 + 自省/目标 + 对齐门控 + Liquid Glass 仪表盘 + Kotlin/Compose 手机端）。54 个后端测试全绿；APK 见 [v0.6.0-apk Release](https://github.com/Dogstar776/proactive-ai-assistant/releases/tag/v0.6.0-apk)（[app-debug.apk 直链](https://github.com/Dogstar776/proactive-ai-assistant/releases/download/v0.6.0-apk/app-debug.apk)）。**
 
 ---
 
@@ -15,7 +15,7 @@
 | 架构 | FL-PCL 五层闭环的工程实例（观测→自省→目标→执行→对齐） | 主动式 AGI 的实现（论文第 5 章已论证：C 级模块当前不可实现） |
 | 定位 | 论文处方的"受限常驻系统 + 实证仪器"（论文 5.2 结论三） | "接近 AGI 的通用智能体"这类不可证伪的宣称 |
 | 目标层 | **模板化目标合成**，源码与文档中明确标注 `template-based` | 伪装成"无模板目标内生"的演示 |
-| 自省层 | 周期性子省 + 缺口报告，B 级模块，明确标注"主动行为的模拟" | 声称可靠的元认知 |
+| 自省层 | 周期性自省 + 缺口报告，B 级模块，明确标注"主动行为的模拟" | 声称可靠的元认知 |
 | 数据 | **本地优先**：单用户（作者本人），数据不出本机，全量授权与审计留痕 | "无感收集"——本仓库在任何文档与代码中不使用该表述 |
 | 自主性 | 内生目标限定只读型认知行为；一切外部行为经人类授权（论文 P5 硬约束） | 无人值守的自主执行 |
 
@@ -30,12 +30,24 @@
 - **五大理论困境**：目标漂移、自省不可靠、记忆腐化、算力边界、无人值守对齐；
 - **七条开放研究问题（OQ1–OQ7）**，其中 OQ5（认知周期剂量—效应曲线）与 OQ7（真实/模拟主动性的可判定区分）为本项目的实证入口。
 
+## 从论文到构想：这条推理链怎么走
+
+本项目的“构想”不是另起炉灶的产品梦，而是把论文结论逐层收窄到可落地的形态：
+
+1. **论文给判据**：P1–P5 五条件联立才算主动式 AGI；外观上的主动不等于目标来源内生（2.4 节）。
+2. **判据给边界**：A/B/C 三级分类与五大困境说明——执行端可做，评价端未突破；因此“完整主动”当前不可实现（5.1/5.2）。
+3. **边界给形态**：论文 5.4.4 推出的唯一商业自洽形态是“半常驻的人机间歇耦合”：低频常驻观测、只读型内生目标、外部行为等人授权；5.2 结论三给出研究路径“受限常驻 + 实证仪器”。
+4. **形态给工程**：后端（观测→规则自省→模板目标→四态门控）与仪表盘负责“可测量”；手机端的「星空调伴」负责“可采集、可反馈”——星空对话界面 + 等待手势，本地 JSONL 记录 `turn/state/gesture`，用户复制日志回传即可进入项目实证记录。
+5. **工程回收论文**：OQ7 模板移除测试证明目标生成 100% 归零而缺口检测不变，OQ5/OQ4 记录周期剂量与记忆健康；实测结果再回头检验论文判据。
+
+因此 APK 是**对话入口与日志采集器**，不是论文里“无人值守常驻助理”的实现；把两者混为一谈，恰恰违背论文自身的诚实约束。
+
 ## 市面调研：2026 主动式 AI 助理全景
 
-市场已进入"主动式 AI 助理"的产品化元年——智能体手机（STEPX Neo、努比亚豆包手机二代）、系统级助手（华为小艺、三星 Bixby、OPPO 小布 Next、Apple Siri AI）、云端记忆重写（ChatGPT Dreaming V3、Claude/Gemini/Grok/Copilot 记忆）、第三方记忆层（MemoryLake、Hatch）全线爆发。 [`docs/RESEARCH-2026-landscape.md`](docs/RESEARCH-2026-landscape.md) 用论文 P1–P5 判据对代表产品逐一体检，结论：
+市场已进入"主动式 AI 助理"的产品化阶段——智能体手机（STEPX Neo、努比亚豆包手机二代）、系统级助手（华为小艺、三星 Bixby、OPPO 小布 Next、Apple Siri AI）、云端记忆重写（ChatGPT Dreaming V3、Claude/Gemini/Grok/Copilot 记忆）、第三方记忆层（MemoryLake、Hatch、EverOS）全线铺开；2026 年 5 月国标 GB/Z 177—2026《人工智能终端智能化分级》实施，截至 10 月底已有 137 款终端通过 L3 辅助级测试，工信部将其概括为"从被动响应转向主动服务"。 [`docs/RESEARCH-2026-landscape.md`](docs/RESEARCH-2026-landscape.md) 用论文 P1–P5 判据对代表产品逐一体检，结论（2026-12-01 复核）：
 
-1. **全部产品均不满足 P4（目标内生）**——它们的"主动"是对时间/地点/习惯等外部信号的预判式服务，论文 2.4 节称之为"主动行为的模拟"，2026 年的产品把这种模拟做到了消费级完成度；
-2. 市场印证了论文两个判断：竞争全部集中在执行端（场景数/生态/跨 App），评价端无人作为卖点（5.2 结论二）；责任不可保的自主不被允许——ChatGPT Dreaming 在欧盟被 GDPR 封锁（5.4.4 的字面执行）；
+1. **全部产品均不满足 P4（目标内生）**——它们的"主动"是对时间/地点/习惯等外部信号的预判式服务，论文 2.4 节称之为"主动行为的模拟"，2026 年的产品把这种模拟做到了消费级完成度；国标 L3 的"长期记忆/情境适应学习"也不等于 P4，能力等级与目标来源结构是两回事；
+2. 市场印证了论文判断：竞争集中在执行端（场景数/生态/跨 App），评价端无人作为卖点（5.2 结论二）——但执行端还有一层论文未展开的**生态墙**（豆包手机自动化被第三方 App 风控限制、金融类操作一度下线），应作为 5.2 结论二的补充；责任不可保的自主以"分区推出/受限开放"落地：ChatGPT Dreaming V3 在欧盟改为 opt-in、OPPO 关键操作"只做准备不替用户决定"，而非简单"被 GDPR 全面封锁"；
 3. **空缺即生态位**："主动性的计量基准"无任何厂商提供，这正是本项目的实证入口（OQ5/OQ7）。
 
 ## 架构：FL-PCL 五层 → 工程模块映射
@@ -134,8 +146,8 @@ proactive-ai-assistant/
 │   └── tests/                 # 54 个测试
 ├── dashboard/                 # 仪表盘（P5：Vite + React + TS，Liquid Glass）
 │   └── src/views/             # 认知环 / 事件流 / 自省 / 目标 / 提醒门控 / Charter / 成本
-├── android/                   # 安卓 APK 客户端（Kotlin + Compose，APIKEY 即用）
-│   └── README.md              # 架构 / 构建 / 使用说明
+├── android/                   # 安卓 APK「星空调伴」（Kotlin + Compose，直连大模型 + 本地日志）
+│   └── README.md              # 下载 / 架构 / 构建 / 使用说明
 ├── experiments/               # P6 实验脚本（OQ5 剂量效应 / OQ7 模板移除 / OQ4 记忆健康）
 │   └── README.md              # 14 天个人运行协议
 └── data/                      # 本地运行时数据（gitignored）
@@ -171,12 +183,13 @@ python -m scripts.run_reminder_cycle
 # 方式五：仪表盘（P5，Liquid Glass）
 cd ../dashboard && npm install && npm run dev      # http://localhost:5173
 
-# 方式六：安卓 APK（Kotlin + Compose，APIKEY 即用）
-# 电脑端：.env 设 API_KEY=你的密钥，然后
-uvicorn assistant.api.app:create_app --factory --host 0.0.0.0 --port 8787
-# 手机端：GitHub Actions 自动构建 APK（仓库 Actions → android workflow → Artifacts），
-# 或本地 gradle assembleDebug；安装后填后端地址（电脑局域网 IP）+ API Key。
-# 详见 android/README.md
+# 方式六：安卓 APK「星空调伴」（Kotlin + Compose，直连大模型，无后端依赖）
+# 手机下载：https://github.com/Dogstar776/proactive-ai-assistant/releases/download/v0.6.0-apk/app-debug.apk
+# 首次启动填 API 地址（默认 https://api.openai.com/v1，兼容任意 OpenAI 接口）
+# + API Key（仅存本机）+ 模型名（默认 gpt-4o-mini），也可先用演示模式。
+# 用法：一直说话 → 说「多等我一会」等待 → 说「说完了 / 继续」让它回应。
+# 日志：设置页「① 复制日志内容 / ② 预览日志 / ③ 导出日志文件并分享」，
+# 把 JSONL 文本发给研究者即可回写项目实证记录。详见 android/README.md
 ```
 
 接入自己的数据：复制 `.env.example` 为 `.env`，设置 `COLLECTOR_ICS_PATHS` / `COLLECTOR_NOTES_PATHS` / `COLLECTOR_RSS_URLS` 后重启。

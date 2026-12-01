@@ -2,12 +2,12 @@
 
 > 用途：其他对话、其他 Agent、简历辅导、面试准备——任何想快速搞懂
 > 「主动式AI助理」这个项目是什么、做了什么、成果有哪些的场景，读这一篇就够。
-> 最后更新：2026-10-18 ｜ 仓库：https://github.com/Dogstar776/proactive-ai-assistant
+> 最后更新：2026-12-01（复核事实并修正 APK 口径）｜ 仓库：https://github.com/Dogstar776/proactive-ai-assistant
 
 ## 一句话
 
 一个由 211 本科应届转型者与 AI 协作完成的开源项目：**把一篇主动式 AGI 理论论文，
-落成了“理论 → 工程 → 实证”三件套**——可运行的受限常驻系统、安卓 APP、
+落成了“理论 → 工程 → 实证”三件套**——可运行的受限常驻系统、安卓 APK、
 以及把论文判别准则变成可复现实验的测量设施。
 
 ## 三十秒版（电梯陈述）
@@ -16,7 +16,7 @@
 > 我们先写了一篇理论论文，论证什么叫真正的“主动”（无指令下持续观测、自省、内生目标），
 > 并用可证伪判据指出：当前全部商业产品都只是“主动行为的模拟”。
 > 然后把论文落成了开源实现：本地授权感知 → 规则自省 → 模板化目标合成 →
-> 四态门控（沉默/询问/协助/行动）→ 手机 APP 通知闭环。
+> 四态门控（沉默/询问/协助/行动）→ 手机端「星空调伴」对话入口与本地日志反馈闭环。
 > 最硬的一个结果：我们做了“模板移除测试”——移除目标模板后，
 > 系统缺口检测不变但目标生成归零，用实验证明了自身“模拟主动性”的边界。
 > 不装 AGI，只做可测量、可复现的诚实系统。
@@ -26,10 +26,10 @@
 | 目录 | 内容 | 规模 |
 |---|---|---|
 | `paper/` | 理论论文《主动式AGI的理论框架与落地约束》：三范式判据（P1–P5）、五层持续认知闭环架构（FL-PCL）、五大理论困境、A/B/C 三级技术边界、OQ1–OQ7 开放问题 | 约 1.4 万字，Markdown 权威源 + LaTeX 投稿版 |
-| `docs/RESEARCH-2026-landscape.md` | 2026 市面调研：STEPX Neo、豆包手机、华为小艺、三星 Bixby、OPPO 小布 Next、Apple Siri AI、ChatGPT Dreaming V3 等按论文判据逐一体检 | 14 个信源 |
+| `docs/RESEARCH-2026-landscape.md` | 2026 市面调研（2026-12-01 复核）：STEPX Neo、豆包手机、华为小艺、三星 Bixby、OPPO 小布 Next、Apple Siri AI、ChatGPT Dreaming V3、第三方记忆层与国标 L3 分级，按论文判据逐一体检 | 27 个信源，含官方/权威媒体口径 |
 | `assistant/` | 后端（Python/FastAPI）：三个本地连接器（日历/笔记/RSS）+ 事件管道 + 自省 + 目标队列 + 四态门控 + 提醒引擎 + SSE | 54 个测试全绿 |
 | `dashboard/` | Web 仪表盘（React/TS）：Liquid Glass 风格七视图，认知环可视化 | tsc 零错误 |
-| `android/` | 安卓 APP（Kotlin/Compose）：API Key 即用，15 分钟后台同步，通知栏批准/拒绝闭环 | MVVM + 单测 + CI 构建 |
+| `android/` | 安卓 APK「星空调伴」（Kotlin/Compose）：黑底星空对话 + 等待手势 + 直连兼容接口 + 本地 JSONL 日志（复制/预览/导出） | MVVM + 单测 + CI 构建 + Release 可下载 |
 | `experiments/` | P6 实验设施：OQ5 剂量效应 / OQ7 模板移除 / OQ4 记忆健康 | 三脚本实测可跑 |
 
 ## 关键技术决策（每个都有 ADR 记录，共 9 篇）
@@ -43,16 +43,17 @@
 ## 可写进简历的成果（均有代码/测试/文档佐证）
 
 - 独立完成**主动式 AGI 理论论文**（三范式七维度判据体系、五层持续认知闭环架构、五大理论困境论证、七条开放研究问题），并以开源工程完整落地；
-- 工程实现**受限常驻 AI 助理系统**：Python/FastAPI 后端（54 个测试）+ React 仪表盘 + **Kotlin/Compose 安卓 APP**（API Key 鉴权、后台周期同步、通知栏动作闭环），端到端可运行；
+- 工程实现**受限常驻 AI 助理系统**：Python/FastAPI 后端（54 个测试）+ React 仪表盘 + **Kotlin/Compose 安卓 APK「星空调伴」**（星空对话、等待手势、直连大模型、本地日志反馈闭环），端到端可运行；
 - 设计并实现**四态门控**（沉默/询问/协助/行动）与“可审计的沉默”机制，对应人机对齐中的授权疲劳与监督稀释问题；
-- 完成 **2026 主动式 AI 助理市面调研**（STEPX Neo、Apple Siri AI、ChatGPT Dreaming V3 等 10+ 产品），按论文 P1–P5 判据完成竞品体检，定位“主动性计量基准”空缺生态位；
+- 完成 **2026 主动式 AI 助理市面调研**（STEPX Neo、Apple Siri AI、ChatGPT Dreaming V3、国标 L3 分级等），按论文 P1–P5 判据完成竞品体检并复核事实，定位“主动性计量基准”空缺生态位；
 - 搭建**实证实验设施**：OQ7 模板移除测试（实测：目标生成能力下降 100% 而缺口检测不变）、OQ5 剂量效应测量、OQ4 记忆健康指标，支撑第二篇实证论文。
 
 ## 数字速查
 
-- 仓库：10 个 commits，150+ 文件，9 篇 ADR，6 篇开发日志
-- 测试：后端 54 个 pytest 全绿 + 前端 tsc/vite 构建 + 安卓 JUnit 单测 + GitHub Actions 双 CI
-- 论文：约 1.4 万字；调研：14 个信源
+- 仓库：23 个 commits，166 个文件（GitHub tree），9 篇 ADR，6 篇开发日志
+- 测试：后端 54 个 pytest 全绿 + 前端 tsc/vite 构建 + 安卓 JUnit 单测 + GitHub Actions CI
+- 论文：约 1.4 万字；调研：27 个信源（2026-12-01 复核）
+- APK：[v0.6.0-apk Release](https://github.com/Dogstar776/proactive-ai-assistant/releases/tag/v0.6.0-apk) / [app-debug.apk 直链](https://github.com/Dogstar776/proactive-ai-assistant/releases/download/v0.6.0-apk/app-debug.apk)（约 17.8 MB）
 - 真实跑出来的结果：16 事件 → 6 缺口 → 6 模板目标；四态门控实测（放行 3/沉默 2 留痕）；OQ7 归零实验
 
 ## 诚实边界（面试被问到时这么答）
@@ -60,7 +61,7 @@
 - 本项目**不是 AGI**，是论文处方的“受限常驻实例 + 实证仪器”；
 - 目标合成是模板驱动的（论文 5.2 意义上的“主动行为的模拟”），OQ7 实验就是证明这个边界的；
 - 自省层是规则近似，标注 `[B-simulated]`，不是可靠元认知；
-- 安卓 APP 未经真机验证（CI 构建通过为当前验证边界）；
+- 安卓 APK 已通过 CI 构建并发布 Release，**截至 2026-12-01 尚未收到真机运行日志回传**，不宣称真机验证；
 - 单被试 14 天运行是探索性数据，不是统计功效充分的实验。
 
 ## 想深入看哪里
@@ -70,7 +71,8 @@
 | 理论全貌 | `paper/proactive-agi-theory.md` |
 | 为什么这么做（每个决策的理由） | `docs/adr/` 九篇 |
 | 系统长什么样 | `docs/devlog/screenshots/p5-*.png` 四张实测截图 |
-| 和市面产品的区别 | `docs/RESEARCH-2026-landscape.md` |
+| 和市面产品的区别 | `docs/RESEARCH-2026-landscape.md`（2026-12-01 复核版） |
+| 手机怎么用 / 怎么回传日志 | `android/README.md` + Release 页 |
 | 开发过程全记录 | `docs/devlog/` 六篇日志 |
 | 怎么跑起来 | `README.md` 快速开始 |
 
