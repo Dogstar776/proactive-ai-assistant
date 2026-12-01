@@ -1,55 +1,11 @@
-# ── 运行时数据（本地优先，永不入库；仅后端，勿误伤 android Kotlin 源码包 data/） ──
-/data/
-assistant/data/
-*.db
-*.sqlite
-*.sqlite3
-chroma/
-*.parquet
-
-# ── 密钥 ──
-.env
-.env.*
-!.env.example
-
-# ── Python ──
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-*.egg-info/
-dist/
-build/
-
-# ── Node ──
-node_modules/
-dashboard/dist/
-.vite/
-*.local
-*.tsbuildinfo
-
-# ── 实验报告（含个人数据，本地证据不入库） ──
-experiments/reports/
+# ── 编辑器与系统 ──
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
 
 # ── 日志与临时 ──
 *.log
 logs/
 tmp/
-.DS_Store
-Thumbs.db
-
-# ── 编辑器 ──
-.vscode/
-.idea/
-*.swp
-
-# ── LaTeX 中间产物（保留 .tex 源） ──
-*.aux
-*.out
-*.toc
-*.synctex.gz
-*.fls
-*.fdb_latexmk

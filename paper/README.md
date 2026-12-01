@@ -1,47 +1,31 @@
-# paper/ — 理论论文资产
+# paper/ — 论文
 
-本目录存放项目的理论基石：《主动式AGI的理论框架与落地约束：概念界定、持续认知闭环架构与开放研究问题》。
+本目录存放项目唯一的研究论文。
 
 ## 文件
 
 | 文件 | 说明 |
 |---|---|
-| `proactive-agi-theory.md` | **权威源**。全文 Markdown，GitHub 直接渲染阅读 |
-| `proactive-agi-theory.tex` | 投稿级 LaTeX 源码，由 `md2tex.py` 从 Markdown 生成 |
-| `md2tex.py` | Markdown → LaTeX 转换器（Python 3.8+，无第三方依赖） |
+| `proactive-agi-theory.md` | **唯一权威源**《主动式 AI：判据、困境与产业现实》（2026-12 修订版），GitHub 直接渲染阅读 |
 
-## 编译 PDF
+旧版《主动式AGI的理论框架与落地约束》的 LaTeX 源码与 Markdown→LaTeX 转换脚本已随 demo 一并删除，因为论文已整体重写，旧 tex 不再同步。旧版仍可在 Git 历史中找回。
 
-方式一（推荐，无需本地环境）：将 `proactive-agi-theory.tex` 导入 [Overleaf](https://www.overleaf.com)，编译器选择 **XeLaTeX**（ctex 宏包需要）。
+## 论文内容
 
-方式二（本地）：
+- **保留**：三范式区分、P1–P5 五条件、FL-PCL 五层闭环、五大长期风险、四个猜想；
+- **收回**："市面上没有成熟主动式 AI"及由其派生的市场空白、技术边界、计量基准等断言；
+- **新增**：2026 年国内外产品时间线，以及逐条断言修正对照表。
 
-```bash
-# 需要 TeX Live / MiKTeX，含 ctex、booktabs、amsmath、hyperref 宏包
-xelatex proactive-agi-theory.tex
-xelatex proactive-agi-theory.tex   # 第二遍解决交叉引用
-```
-
-## 修改论文的流程
-
-Markdown 是唯一权威源，**不要手改 .tex**：
-
-```bash
-# 1. 编辑 proactive-agi-theory.md
-# 2. 重新生成 tex
-python3 md2tex.py proactive-agi-theory.md -o proactive-agi-theory.tex
-```
-
-转换器约定：`#` 一级标题=论文标题；`##`=章；`###`=节；`####`=小节；`$$...$$`=显示公式；GFM 表格=LaTeX 表格；编号列表在"参考文献"章内自动转为 `thebibliography`。
+产品事实底座见 [`../docs/PRODUCT-ATLAS-2026.md`](../docs/PRODUCT-ATLAS-2026.md)，改版缘由见 [`../docs/REVISION-NOTES-2026-12.md`](../docs/REVISION-NOTES-2026-12.md)。
 
 ## 引用
 
 ```bibtex
 @article{wu2026proactive,
-  title   = {主动式AGI的理论框架与落地约束：概念界定、持续认知闭环架构与开放研究问题},
+  title   = {主动式 AI：判据、困境与产业现实},
   author  = {吴子健},
   year    = {2026},
-  note    = {开源项目 proactive-ai-assistant 随附论文},
+  note    = {研究记录仓库 proactive-ai-assistant 随附论文修订版},
   url     = {https://github.com/Dogstar776/proactive-ai-assistant}
 }
 ```
